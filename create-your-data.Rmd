@@ -1,0 +1,61 @@
+---
+title: "Initial steps"
+author: "Ali Jabbi"
+date: "2026-02-25"
+output: html_document
+---
+
+```{r setup, message=FALSE}
+library(gutenbergr)
+library(tidyverse)
+library(tidytext)
+library(here)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+
+```{r get-book}
+if (!file.exists(here("data/boy_scouts_handbook.rda"))) {
+
+  boy_scouts <- gutenberg_download(29558)
+
+  save(boy_scouts, file = here("data/boy_scouts_handbook.rda"))
+
+} else {
+
+  load(here("data/boy_scouts_handbook.rda"))
+
+}
+```
+
+
+```{r check}
+glimpse(boy_scouts)
+```
+
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r tokenize}
+boy_scouts_tokens <- boy_scouts %>%
+  unnest_tokens(word, text) %>%
+  anti_join(stop_words, by = "word")
+```
+
+```{r save-tokens}
+write_csv(
+  boy_scouts_tokens,
+  "data/boy_scouts_handbook_tokens.csv"
+)
+```
+
+
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
