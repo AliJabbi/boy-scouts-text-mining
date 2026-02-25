@@ -1,6 +1,6 @@
 ## Create Your Data
 
-Book used for this assignment:
+Book I used for this assignment:
 
 **Boy Scouts Handbook**  
 Author: Boy Scouts of America  
