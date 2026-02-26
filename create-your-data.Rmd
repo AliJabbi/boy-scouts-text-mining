@@ -39,9 +39,6 @@ glimpse(boy_scouts)
 ```
 
 
-## Including Plots
-
-You can also embed plots, for example:
 
 ```{r tokenize}
 boy_scouts_tokens <- boy_scouts %>%
